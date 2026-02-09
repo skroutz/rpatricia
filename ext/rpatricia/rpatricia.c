@@ -159,7 +159,7 @@ p_num_nodes (VALUE self)
   patricia_tree_t *tree;
 
   Data_Get_Struct(self, patricia_tree_t, tree);
-  n = tree->head ? patricia_walk_inorder(tree->head, dummy) : 0;
+  n = tree->head ? patricia_walk_inorder(tree->head, (void_fn_t)dummy) : 0;
 
   return INT2NUM(n);
 }
@@ -293,7 +293,7 @@ p_tree_mark (void *ptr)
   patricia_tree_t *tree = ptr;
 
   if (tree)
-    patricia_process(tree, p_tree_mark_each);
+    patricia_process(tree, (void_fn_t)p_tree_mark_each);
 }
 
 static void
